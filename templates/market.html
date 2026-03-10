@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitoblar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  <script src="../path/to/flowbite/dist/flowbite.min.js"></script>
+
+</head>
+<!-- <body> -->
+<body class="bg-gray-900">
+  <!-- <<<<<<<<<<<<<<<<< >>>>>>>>>>>>>>>>>>> -->
+
+
+  <form style="color: blue;" action="{% url 'search_product' %}" method="get" class="max-w-2xl mx-auto mt-10 flex items-center gap-2 px-4">
+    {% csrf_token %}
+    <input type="text" name="query" placeholder="Kitob nomini yozing..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300">
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300">Qidirish</button>
+  </form> 
+
+
+<!-- <<<<<<<<<<<<<<< >>>>>>>>>>>>>>>> -->
+
+
+<form action="{% url 'filter_product' %}" method="get"
+      style="display: inline-flex; align-items: center; gap: 6px;
+             background: #fff; padding: 6px 8px; border-radius: 6px;
+             box-shadow: 0 1px 4px rgba(0,0,0,0.1); font-family: sans-serif;
+             width: 220px;position: relative; top: -43px;position: relative; left: 35px;">
+
+    <select name="category"
+           style="padding: 5px 6px; border-radius: 4px;
+                   border: 1px solid #ccc; font-size: 13px;
+                   flex: 1;">
+        <option value="0">----</option>
+        {% for category in categories %}
+            <option value="{{category.id}}">{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit"
+            style="padding: 5px 10px; background-color: #007BFF;
+                   color: #fff; border: none; border-radius: 4px;
+                   font-size: 13px; cursor: pointer;">
+        Mahsulot
+    </button>
+</form>
+
+<!-- <<<<<<<<<<<,, >>>>>>>>>... -->
+
+  <h1 class="text-5xl font-bold text-center text-blueviolet-600 mt-10 mb-12 transition duration-500 hover:scale-105" style="color: deepskyblue;"><b>Maxsulotlar</b></h1>
+
+  <div class="bg-gray-900 min-h-screen p-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+      {% for i in product %}
+      <a href="{% url 'detail' i.id %}" 
+         class="bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center
+                transition duration-300 ease-out transform
+                hover:scale-105 hover:shadow-2xl hover:-translate-y-1">
+
+       
+        <img src="{{ i.rasm.url }}" alt="{{ i.name }}" 
+             class="w-full h-72 rounded-lg object-cover mb-6 transition duration-300 hover:scale-105" />
+
+       
+        <div class="text-center transition duration-300">
+          <h3 class="text-white text-lg font-semibold mb-2 hover:text-blue-400 transition duration-300">{{ i.name }}</h3>
+          <p class="text-2xl font-extrabold text-white hover:text-blue-500 transition duration-300">{{ i.price }}</p>
+        </div>
+
+      </a>
+      {% endfor %}
+
+    </div>
+  </div>
+
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
